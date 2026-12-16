@@ -12,9 +12,7 @@ export default function App() {
   const [selected, setSelected] = useState(null);
   const [showForm, setShowForm] = useState(false);
   const [showReading, setShowReading] = useState(false);
-  const [search, setSearch] = useState("");
 
-  // hooks
   const { days, hours, minutes, seconds } = useCountdown();
   const { audioRef, playing, toggle, src } = useBgMusic();
 
@@ -26,18 +24,12 @@ export default function App() {
     { value: seconds, label: "秒", pad: true },
   ];
 
-  const filtered = memories.filter((m) => {
-    const q = search.trim().toLowerCase();
-    if (!q) return true;
-    return (
-      m.nickname.toLowerCase().includes(q) ||
-      m.content.toLowerCase().includes(q)
-    );
-  });
-
   return (
     <div className="relative min-h-screen mt-16 md:mt-0 overflow-hidden font-sans antialiased">
+      {/* Background star */}
       <StarBackground memories={memories} onSelect={setSelected} />
+
+      {/* Music autoplay */}
       <audio ref={audioRef} src={src} loop preload="auto" />
 
       <button
@@ -56,9 +48,6 @@ export default function App() {
       </button>
 
       <header className="relative z-10 flex flex-col items-center pt-12 sm:pt-20 px-5 text-center pointer-events-none">
-        <p className="text-[11px] sm:text-xs font-medium tracking-[0.35em] text-amber-200/60 uppercase">
-          Memory Sky · 2026
-        </p>
         <h1 className="mt-4 text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight bg-linear-to-b from-white via-white/90 to-white/50 bg-clip-text text-transparent">
           2026 记忆星空
         </h1>
@@ -67,7 +56,7 @@ export default function App() {
         </p>
 
         <div className="mt-10 w-full max-w-md">
-          <p className="mb-3 text-xl tracking-[0.3em] text-white/35 uppercase">
+          <p className="mb-3 text-xl font-medium tracking-[0.3em] text-amber-200/60 uppercase">
             距离 2027 年
           </p>
           <div className="grid grid-cols-4 gap-2 sm:gap-3 mt-10">
@@ -114,9 +103,6 @@ export default function App() {
       {showReading && (
         <ReadingModal
           memories={memories}
-          filtered={filtered}
-          search={search}
-          onSearchChange={setSearch}
           onClose={() => setShowReading(false)}
           onSelect={setSelected}
           onLikesChange={(id, likes) =>
