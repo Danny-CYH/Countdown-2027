@@ -1,0 +1,135 @@
+import { useState } from "react";
+import { useCountdown } from "./hooks/useCountdown";
+import { useBgMusic } from "./hooks/useBgMusic";
+import { useMemories } from "./hooks/useMemories";
+import StarBackground from "./StarBackground";
+import SubmitModal from "./components/SubmitModal";
+import ReadingModal from "./components/ReadingModal";
+import DetailsModal from "./components/DetailsModal";
+
+export default function App() {
+  const { memories, setMemories } = useMemories();
+  const [selected, setSelected] = useState(null);
+  const [showForm, setShowForm] = useState(false);
+  const [showReading, setShowReading] = useState(false);
+  const [search, setSearch] = useState("");
+
+  // hooks
+  const { days, hours, minutes, seconds } = useCountdown();
+  const { audioRef, playing, toggle, src } = useBgMusic();
+
+  const pad = (n) => String(n).padStart(2, "0");
+  const units = [
+    { value: days, label: "天", pad: false },
+    { value: hours, label: "时", pad: true },
+    { value: minutes, label: "分", pad: true },
+    { value: seconds, label: "秒", pad: true },
+  ];
+
+  const filtered = memories.filter((m) => {
+    const q = search.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      m.nickname.toLowerCase().includes(q) ||
+      m.content.toLowerCase().includes(q)
+    );
+  });
+
+  return (
+    <div className="relative min-h-screen mt-16 md:mt-0 overflow-hidden font-sans antialiased">
+      <StarBackground memories={memories} onSelect={setSelected} />
+      <audio ref={audioRef} src={src} loop preload="auto" />
+
+      <button
+        onClick={toggle}
+        aria-label={playing ? "暂停背景音乐" : "播放背景音乐"}
+        className="fixed top-5 right-5 z-20 grid place-items-center h-10 w-10 rounded-full border border-white/10 bg-white/5 backdrop-blur-md text-white/70 hover:text-white hover:bg-white/10 transition"
+      >
+        {playing ? "❚❚" : "♪"}
+      </button>
+
+      <button
+        onClick={() => setShowReading(true)}
+        className="fixed top-5 left-5 z-20 rounded-full border border-white/10 bg-white/5 backdrop-blur-md px-4 py-2 text-sm text-white/70 hover:text-white hover:bg-white/10 transition"
+      >
+        阅读愿望 · {memories.length}
+      </button>
+
+      <header className="relative z-10 flex flex-col items-center pt-12 sm:pt-20 px-5 text-center pointer-events-none">
+        <p className="text-[11px] sm:text-xs font-medium tracking-[0.35em] text-amber-200/60 uppercase">
+          Memory Sky · 2026
+        </p>
+        <h1 className="mt-4 text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight bg-linear-to-b from-white via-white/90 to-white/50 bg-clip-text text-transparent">
+          2026 记忆星空
+        </h1>
+        <p className="mt-3 max-w-md text-sm sm:text-base leading-relaxed text-white/45">
+          把这一年里值得记住的瞬间，留成一颗星
+        </p>
+
+        <div className="mt-10 w-full max-w-md">
+          <p className="mb-3 text-xl tracking-[0.3em] text-white/35 uppercase">
+            距离 2027 年
+          </p>
+          <div className="grid grid-cols-4 gap-2 sm:gap-3 mt-10">
+            {units.map(({ value, label, pad: p }) => (
+              <div
+                key={label}
+                className="flex flex-col items-center rounded-2xl border border-white/10 bg-white/4 backdrop-blur-md px-2 py-3 sm:py-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+              >
+                <span className="font-mono tabular-nums text-2xl sm:text-3xl font-semibold text-white/90 leading-none">
+                  {p ? pad(value) : value}
+                </span>
+                <span className="mt-2 text-[10px] sm:text-xs text-white/35 tracking-wider">
+                  {label}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </header>
+
+      <button
+        onClick={() => setShowForm(true)}
+        className="group fixed mt-8 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 rounded-full border border-white/15 bg-[radial-gradient(circle_at_30%_30%,#1b2735,#090a0f)] px-7 py-3 text-sm sm:text-base font-medium text-white/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_0_24px_rgba(120,160,255,0.18)] hover:text-white hover:border-white/30 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_0_36px_rgba(160,190,255,0.4)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300"
+      >
+        <span className="relative grid place-items-center h-3 w-3">
+          <span className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(200,220,255,0.5),transparent_70%)] blur-[3px] group-hover:scale-125 transition" />
+          <span className="relative h-1.5 w-1.5 rounded-full bg-white/90 shadow-[0_0_8px_2px_rgba(200,220,255,0.6)] animate-twinkle" />
+        </span>
+        <span className="tracking-wide">留下一颗星</span>
+      </button>
+
+      {showForm && (
+        <SubmitModal
+          onClose={() => setShowForm(false)}
+          onSubmitted={(m) => {
+            setMemories((prev) =>
+              prev.some((x) => x.id === m.id) ? prev : [...prev, m],
+            );
+            setShowForm(false);
+          }}
+        />
+      )}
+
+      {showReading && (
+        <ReadingModal
+          memories={memories}
+          filtered={filtered}
+          search={search}
+          onSearchChange={setSearch}
+          onClose={() => setShowReading(false)}
+          onSelect={setSelected}
+          onLikesChange={(id, likes) =>
+            setMemories((prev) =>
+              prev.map((m) => (m.id === id ? { ...m, likes } : m)),
+            )
+          }
+        />
+      )}
+
+      {selected && (
+        <DetailsModal memory={selected} onClose={() => setSelected(null)} />
+      )}
+    </div>
+  );
+}
