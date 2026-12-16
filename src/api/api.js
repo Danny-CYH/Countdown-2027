@@ -1,9 +1,27 @@
 import { supabase } from "../supabase";
 
-export async function fetchMemories() {
-  const { data, error } = await supabase.from("memories").select("*");
+export async function fetchMemories({
+  page = 0,
+  pageSize = 10,
+  search = "",
+} = {}) {
+  const from = page * pageSize;
+  const to = from + pageSize - 1;
+
+  let query = supabase
+    .from("memories")
+    .select("*", { count: "exact" })
+    .order("created_at", { ascending: false })
+    .range(from, to);
+
+  if (search.trim()) {
+    const q = search.trim();
+    query = query.or(`nickname.ilike.%${q}%,content.ilike.%${q}%`);
+  }
+
+  const { data, error, count } = await query;
   if (error) throw error;
-  return data || [];
+  return { data: data || [], count: count || 0 };
 }
 
 export function subscribeMemories(onInsert, onUpdate) {
