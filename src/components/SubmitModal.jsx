@@ -1,6 +1,6 @@
 import SubmitForm from "../SubmitForm";
 
-export default function SubmitModal({ onClose, onSubmitted }) {
+export default function SubmitModal({ onClose, onToast, onSubmitted }) {
   return (
     <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4">
       <div className="relative w-full max-w-sm rounded-3xl border border-white/10 bg-gray-900/90 backdrop-blur-xl p-6 sm:p-7 shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
@@ -18,7 +18,7 @@ export default function SubmitModal({ onClose, onSubmitted }) {
         </button>
         <h2 className="mb-1 text-xl font-semibold text-white">留下一颗星</h2>
         <p className="mb-5 text-sm text-white/40">它会出现在这片星空里</p>
-        <SubmitForm onSubmitted={onSubmitted} />
+        <SubmitForm onSubmitted={onSubmitted} onToast={onToast} />
       </div>
     </div>
   );
