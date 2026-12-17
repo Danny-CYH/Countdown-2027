@@ -12,8 +12,7 @@ export function useMemories() {
     let channel;
     fetchMemories()
       .then((data) => {
-        console.log("memories with likes:", data);
-        setMemories(data);
+        setMemories(Array.isArray(data) ? data : []);
       })
       .catch((err) => console.error("load memories error:", err));
 
