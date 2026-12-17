@@ -4,6 +4,26 @@
   --animate-twinkle: twinkle 3s ease-in-out infinite;
 }
 
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-toast-in {
+  animation: toastIn 0.3s ease-out forwards;
+}
+
+.star-twinkle {
+  animation: starTwinkle var(--twinkle-duration, 3s) ease-in-out
+    var(--twinkle-delay, 0s) infinite;
+}
+
 @keyframes twinkle {
   0%,
   100% {
@@ -24,9 +44,8 @@
   }
 }
 
-.star-twinkle {
-  animation: starTwinkle var(--twinkle-duration, 3s) ease-in-out
-    var(--twinkle-delay, 0s) infinite;
+.meteor {
+  animation: meteor 3s linear infinite;
 }
 
 @keyframes meteor {
@@ -41,10 +60,6 @@
     opacity: 0;
     transform: translate(-500px, 350px) rotate(-35deg);
   }
-}
-
-.meteor {
-  animation: meteor 3s linear infinite;
 }
 
 :root {
