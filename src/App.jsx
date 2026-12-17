@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useCountdown } from "./hooks/useCountdown";
 import { useBgMusic } from "./hooks/useBgMusic";
 import { useMemories } from "./hooks/useMemories";
@@ -9,6 +9,7 @@ import SubmitModal from "./components/SubmitModal";
 import ReadingModal from "./components/ReadingModal";
 import DetailsModal from "./components/DetailsModal";
 import FeedbackModal from "./components/FeedbackModal";
+import InfoModal from "./components/InfoModal";
 import Toast from "./components/Toast";
 
 export default function App() {
@@ -19,6 +20,7 @@ export default function App() {
   const [feedback, setFeedback] = useState(false);
 
   const [toast, setToast] = useState(null);
+  const [info, setInfo] = useState(false);
 
   // hooks
   const { days, hours, minutes, seconds } = useCountdown();
@@ -32,13 +34,31 @@ export default function App() {
     { value: seconds, label: "秒", pad: true },
   ];
 
+  useEffect(() => {
+    const seen = localStorage.getItem("info_seen");
+    if (!seen) {
+      setInfo(true);
+      localStorage.setItem("info_seen", "1");
+    }
+  }, []);
+
   return (
     <div className="relative min-h-screen overflow-hidden font-sans antialiased">
       {/* Background star */}
       <StarBackground memories={memories} onSelect={setSelected} />
 
       {/* Music autoplay */}
-      <audio ref={audioRef} src={src} loop preload="auto"/>
+      <audio ref={audioRef} src={src} loop preload="auto" />
+
+      <button
+        onClick={() => setInfo(true)}
+        aria-label="使用说明"
+        className="fixed top-5 right-18 z-20 grid place-items-center h-10 w-10
+             rounded-full border border-white/50 bg-white/5 backdrop-blur-md
+             text-white/60 hover:text-white hover:bg-white/10 transition"
+      >
+        <span className="text-sm font-serif italic">i</span>
+      </button>
 
       <button
         onClick={toggle}
@@ -85,7 +105,7 @@ export default function App() {
 
         <div className="mt-10 w-full max-w-md">
           <p className="mb-3 text-xl font-medium tracking-[0.3em] text-amber-200/60 uppercase">
-            距离 2027 年
+            距离 2027 年还有
           </p>
           <div className="grid grid-cols-4 gap-2 sm:gap-3 mt-10">
             {units.map(({ value, label, pad: p }) => (
@@ -145,6 +165,8 @@ export default function App() {
       {feedback && (
         <FeedbackModal onClose={() => setFeedback(false)} onToast={setToast} />
       )}
+
+      {info && <InfoModal onClose={() => setInfo(false)} />}
 
       {selected && (
         <DetailsModal memory={selected} onClose={() => setSelected(null)} />
