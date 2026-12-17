@@ -28,7 +28,7 @@ export default function SubmitForm({ onSubmitted }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="w-full space-y-4">
+    <form onSubmit={handleSubmit} className="w-full space-y-4 mt-5">
       <input
         placeholder="昵称"
         value={nickname}
@@ -40,9 +40,9 @@ export default function SubmitForm({ onSubmitted }) {
         placeholder="2026 年最想留住的瞬间（60 字内）"
         value={content}
         onChange={(e) => setContent(e.target.value)}
-        maxLength={60}
+        maxLength={1000}
         rows={5}
-        className="w-full min-h-30 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-white placeholder-white/40 resize-none focus:outline-none focus:ring-2 focus:ring-amber-400/50"
+        className="w-full min-h-60 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-white placeholder-white/40 resize-none focus:outline-none focus:ring-2 focus:ring-amber-400/50"
       />
       <input
         type="file"
