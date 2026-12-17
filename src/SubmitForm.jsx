@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createMemory, uploadMemoryImage } from "./api/api";
 
-export default function SubmitForm({ onSubmitted }) {
+export default function SubmitForm({ onSubmitted, onToast }) {
   const [nickname, setNickname] = useState("");
   const [content, setContent] = useState("");
   const [file, setFile] = useState(null);
@@ -17,11 +17,13 @@ export default function SubmitForm({ onSubmitted }) {
       if (file) image_url = await uploadMemoryImage(file);
       const data = await createMemory({ nickname, content, image_url });
       onSubmitted(data);
+      onToast?.({ message: "一颗新的星已被点亮", type: "success" });
       setNickname("");
       setContent("");
       setFile(null);
     } catch (err) {
       alert(err.message || "提交失败");
+      onToast?.({ message: err.message || "提交失败", type: "error" });
     } finally {
       setLoading(false);
     }
