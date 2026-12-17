@@ -3,6 +3,8 @@ import { useCountdown } from "./hooks/useCountdown";
 import { useBgMusic } from "./hooks/useBgMusic";
 import { useMemories } from "./hooks/useMemories";
 import StarBackground from "./StarBackground";
+
+// components
 import SubmitModal from "./components/SubmitModal";
 import ReadingModal from "./components/ReadingModal";
 import DetailsModal from "./components/DetailsModal";
@@ -10,9 +12,10 @@ import DetailsModal from "./components/DetailsModal";
 export default function App() {
   const { memories, setMemories } = useMemories();
   const [selected, setSelected] = useState(null);
-  const [showForm, setShowForm] = useState(false);
-  const [showReading, setShowReading] = useState(false);
+  const [form, setForm] = useState(false);
+  const [reading, setReading] = useState(false);
 
+  // hooks
   const { days, hours, minutes, seconds } = useCountdown();
   const { audioRef, playing, toggle, src } = useBgMusic();
 
@@ -41,7 +44,7 @@ export default function App() {
       </button>
 
       <button
-        onClick={() => setShowReading(true)}
+        onClick={() => setReading(true)}
         className="fixed top-5 left-5 z-20 rounded-full border border-white/10 bg-white/5 backdrop-blur-md px-4 py-2 text-sm text-white/70 hover:text-white hover:bg-white/10 transition"
       >
         阅读愿望 · {memories.count}
@@ -78,7 +81,7 @@ export default function App() {
       </header>
 
       <button
-        onClick={() => setShowForm(true)}
+        onClick={() => setForm(true)}
         className="group fixed mt-8 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 rounded-full border border-white/15 bg-[radial-gradient(circle_at_30%_30%,#1b2735,#090a0f)] px-7 py-3 text-sm sm:text-base font-medium text-white/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_0_24px_rgba(120,160,255,0.18)] hover:text-white hover:border-white/30 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_0_36px_rgba(160,190,255,0.4)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300"
       >
         <span className="relative grid place-items-center h-3 w-3">
@@ -88,22 +91,22 @@ export default function App() {
         <span className="tracking-wide">留下一颗星</span>
       </button>
 
-      {showForm && (
+      {form && (
         <SubmitModal
-          onClose={() => setShowForm(false)}
+          onClose={() => setForm(false)}
           onSubmitted={(m) => {
             setMemories((prev) =>
               prev.some((x) => x.id === m.id) ? prev : [...prev, m],
             );
-            setShowForm(false);
+            setForm(false);
           }}
         />
       )}
 
-      {showReading && (
+      {reading && (
         <ReadingModal
           memories={memories}
-          onClose={() => setShowReading(false)}
+          onClose={() => setReading(false)}
           onSelect={setSelected}
           onLikesChange={(id, likes) =>
             setMemories((prev) =>
