@@ -95,7 +95,7 @@ export default function App() {
         <span className="tracking-wide">反馈</span>
       </button>
 
-      <header className="relative z-10 flex flex-col items-center mt-10 md:mt-0 pt-12 sm:pt-20 px-5 text-center pointer-events-none">
+      <header className="relative z-10 flex flex-col items-center pt-24 md:pt-20 sm:pt-20 px-5 text-center pointer-events-none">
         <h1 className="mt-4 text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight bg-linear-to-b from-white via-white/90 to-white/50 bg-clip-text text-transparent">
           2026 回忆星空
         </h1>
