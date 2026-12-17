@@ -111,9 +111,12 @@ export default function ReadingModal({ onClose, onSelect, onLikesChange }) {
         <div className="mb-8 flex items-center justify-between">
           <div className="flex flex-col">
             <h2 className="text-2xl sm:text-3xl font-bold text-white">
-              2026 愿望阅读
+              2026 回顾回忆{" "}
+              <span className="text-sm text-white/45">
+                {" "}
+                --- ({total} 条回忆)
+              </span>
             </h2>
-            <p className="mt-1 text-sm text-white/40">共 {total} 条回忆</p>
           </div>
           <div className="flex items-center gap-2">
             <button
