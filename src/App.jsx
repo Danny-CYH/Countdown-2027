@@ -8,6 +8,7 @@ import StarBackground from "./StarBackground";
 import SubmitModal from "./components/SubmitModal";
 import ReadingModal from "./components/ReadingModal";
 import DetailsModal from "./components/DetailsModal";
+import FeedbackModal from "./components/FeedbackModal";
 import Toast from "./components/Toast";
 
 export default function App() {
@@ -15,6 +16,7 @@ export default function App() {
   const [selected, setSelected] = useState(null);
   const [form, setForm] = useState(false);
   const [reading, setReading] = useState(false);
+  const [feedback, setFeedback] = useState(false);
 
   const [toast, setToast] = useState(null);
 
@@ -31,12 +33,12 @@ export default function App() {
   ];
 
   return (
-    <div className="relative min-h-screen mt-16 md:mt-0 overflow-hidden font-sans antialiased">
+    <div className="relative min-h-screen overflow-hidden font-sans antialiased">
       {/* Background star */}
       <StarBackground memories={memories} onSelect={setSelected} />
 
       {/* Music autoplay */}
-      <audio ref={audioRef} src={src} loop preload="auto" />
+      <audio ref={audioRef} src={src} loop preload="auto"/>
 
       <button
         onClick={toggle}
@@ -54,12 +56,31 @@ export default function App() {
         阅读愿望
       </button>
 
-      <header className="relative z-10 flex flex-col items-center pt-12 sm:pt-20 px-5 text-center pointer-events-none">
+      <button
+        onClick={() => setFeedback(true)}
+        className="group fixed bottom-5 right-5 z-20 flex items-center gap-2 rounded-full
+                   border border-white/10
+                   bg-[radial-gradient(circle_at_30%_30%,#141a26,#090a0f)]
+                   px-4 py-2 text-sm font-medium text-white/65
+                   shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_0_16px_rgba(120,160,255,0.1)]
+                   hover:text-white hover:border-white/25
+                   hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_0_24px_rgba(160,190,255,0.28)]
+                   hover:-translate-y-0.5 active:translate-y-0
+                   transition-all duration-300"
+      >
+        <span className="relative grid place-items-center h-3 w-3">
+          <span className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(200,220,255,0.35),transparent_70%)] blur-[2px] group-hover:scale-125 transition" />
+          <span className="relative h-1 w-1 rounded-full bg-white/70 shadow-[0_0_6px_2px_rgba(200,220,255,0.5)]" />
+        </span>
+        <span className="tracking-wide">反馈</span>
+      </button>
+
+      <header className="relative z-10 flex flex-col items-center mt-10 md:mt-0 pt-12 sm:pt-20 px-5 text-center pointer-events-none">
         <h1 className="mt-4 text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight bg-linear-to-b from-white via-white/90 to-white/50 bg-clip-text text-transparent">
-          2026 记忆星空
+          2026 回忆星空
         </h1>
         <p className="mt-3 max-w-md text-sm sm:text-base leading-relaxed text-white/45">
-          把这一年里值得记住的瞬间，留成一颗星
+          把这一年里值得记住的瞬间与回忆，化成一颗星
         </p>
 
         <div className="mt-10 w-full max-w-md">
@@ -119,6 +140,10 @@ export default function App() {
             )
           }
         />
+      )}
+
+      {feedback && (
+        <FeedbackModal onClose={() => setFeedback(false)} onToast={setToast} />
       )}
 
       {selected && (
