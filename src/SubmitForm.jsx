@@ -42,7 +42,7 @@ export default function SubmitForm({ onSubmitted }) {
         onChange={(e) => setContent(e.target.value)}
         maxLength={60}
         rows={5}
-        className="w-full min-h-[120px] rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-white placeholder-white/40 resize-none focus:outline-none focus:ring-2 focus:ring-amber-400/50"
+        className="w-full min-h-30 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-white placeholder-white/40 resize-none focus:outline-none focus:ring-2 focus:ring-amber-400/50"
       />
       <input
         type="file"
