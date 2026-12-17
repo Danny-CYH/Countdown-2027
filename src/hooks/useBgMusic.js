@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import bgm from "../music/Bell玲惠 - 畢竟你是太陽.mp3";
+import bgm from "../music/bgm.wav";
 
 export function useBgMusic(src = bgm) {
   const audioRef = useRef(null);
@@ -9,22 +9,18 @@ export function useBgMusic(src = bgm) {
     const tryPlay = () => {
       const audio = audioRef.current;
       if (!audio || playing) return;
-      audio.addEventListener("error", () => {
-        console.error("audio error:", audio.error, "src:", audio.src);
-      });
       audio
         .play()
         .then(() => setPlaying(true))
         .catch(() => {});
     };
-    window.addEventListener("pointerdown", tryPlay, { once: true });
-    window.addEventListener("keydown", tryPlay, { once: true });
+    window.addEventListener("pointerdown", tryPlay);
     return () => {
       window.removeEventListener("pointerdown", tryPlay);
-      window.removeEventListener("keydown", tryPlay);
     };
   }, [playing]);
 
+  // control the music to be play or pause
   function toggle() {
     const audio = audioRef.current;
     if (!audio) return;

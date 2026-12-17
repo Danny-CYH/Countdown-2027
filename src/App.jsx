@@ -37,6 +37,7 @@ export default function App() {
 
       <button
         onClick={toggle}
+        onPointerDown={(e) => e.stopPropagation()}
         aria-label={playing ? "暂停背景音乐" : "播放背景音乐"}
         className="fixed top-5 right-5 z-20 grid place-items-center h-10 w-10 rounded-full border border-white/10 bg-white/5 backdrop-blur-md text-white/70 hover:text-white hover:bg-white/10 transition"
       >
