@@ -29,7 +29,7 @@ export async function fetchMemories({
   const { data, error, count } = await listMemories;
 
   if (error) throw error;
-  
+
   return { data: data || [], count: count || 0 };
 }
 
@@ -84,7 +84,7 @@ export function unsubscribeMemories(channel) {
 }
 
 // API calls for creating new memory
-export async function createMemory({ nickname, content, image_url }) {
+export async function createMemory({ nickname, content, image_url = null }) {
   const { data, error } = await supabase
     .from("memories")
     .insert({ nickname, content, image_url })
@@ -103,14 +103,16 @@ export async function uploadMemoryImage(file) {
   const fileName = `${Date.now()}-${file.name}`;
 
   // calling API for storing the image in the storage
-  const { error } = await supabase.storage.from("memories").upload(fileName, file);
-  
+  const { error } = await supabase.storage
+    .from("memories")
+    .upload(fileName, file);
+
   // throw error if operations fials
   if (error) throw error;
-  
+
   // retrieve the public url for accessing the image
   const { data } = supabase.storage.from("memories").getPublicUrl(fileName);
-  
+
   return data.publicUrl;
 }
 
