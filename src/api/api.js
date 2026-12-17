@@ -84,10 +84,13 @@ export function unsubscribeMemories(channel) {
 }
 
 // API calls for creating new memory
-export async function createMemory({ nickname, content, image_url = null }) {
+export async function createMemory({ nickname, content, image_url }) {
+  const payload = { nickname, content };
+  if (image_url != null) payload.image_url = image_url;
+
   const { data, error } = await supabase
     .from("memories")
-    .insert({ nickname, content, image_url })
+    .insert(payload)
     .select()
     .single();
 
