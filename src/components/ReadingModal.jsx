@@ -1,21 +1,21 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { fetchMemories, updateMemoryLikes } from "../api/api";
+import {
+  fetchMemories,
+  fetchRandomMemory,
+  updateMemoryLikes,
+} from "../api/api";
 
 const PAGE_SIZE = 10;
 
-export default function ReadingModal({
-  memories,
-  onClose,
-  onSelect,
-  onLikesChange,
-}) {
+export default function ReadingModal({ onClose, onSelect, onLikesChange }) {
   const [items, setItems] = useState([]);
   const [total, setTotal] = useState(0);
-  const [page, setPage] = useState(0);
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(false);
   const [hasMore, setHasMore] = useState(true);
+  const [randomLoading, setRandomLoading] = useState(false);
   const sentinelRef = useRef(null);
+  const pageRef = useRef(0);
 
   const [liked, setLiked] = useState(() => {
     try {
@@ -40,6 +40,7 @@ export default function ReadingModal({
       setTotal(count);
       setItems((prev) => (pageToLoad === 0 ? data : [...prev, ...data]));
       setHasMore((pageToLoad + 1) * PAGE_SIZE < count);
+      pageRef.current = pageToLoad;
     } catch (err) {
       console.error(err);
     } finally {
@@ -48,7 +49,7 @@ export default function ReadingModal({
   }, []);
 
   useEffect(() => {
-    setPage(0);
+    pageRef.current = 0;
     setItems([]);
     setHasMore(true);
     loadPage(0, search);
@@ -59,8 +60,7 @@ export default function ReadingModal({
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting && !loading && hasMore) {
-          const next = page + 1;
-          setPage(next);
+          const next = pageRef.current + 1;
           loadPage(next, search);
         }
       },
@@ -68,7 +68,7 @@ export default function ReadingModal({
     );
     observer.observe(sentinelRef.current);
     return () => observer.disconnect();
-  }, [page, loading, hasMore, search, loadPage]);
+  }, [loading, hasMore, search, loadPage]);
 
   async function toggleLike(e, m) {
     e.stopPropagation();
@@ -91,32 +91,57 @@ export default function ReadingModal({
     }
   }
 
+  async function handleRandom(e) {
+    e.stopPropagation();
+    if (randomLoading) return;
+    setRandomLoading(true);
+    try {
+      const m = await fetchRandomMemory();
+      if (m) onSelect(m);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setRandomLoading(false);
+    }
+  }
+
   return (
     <div className="fixed inset-0 z-30 overflow-y-auto bg-[#090a0f]/95 backdrop-blur-md">
       <div className="mx-auto max-w-5xl px-5 py-10 sm:py-14">
         <div className="mb-8 flex items-center justify-between">
-          <div>
+          <div className="flex flex-col">
             <h2 className="text-2xl sm:text-3xl font-bold text-white">
               2026 愿望阅读
             </h2>
             <p className="mt-1 text-sm text-white/40">共 {total} 条回忆</p>
           </div>
-          <button
-            onClick={onClose}
-            aria-label="关闭"
-            className="grid place-items-center h-10 w-10 rounded-full border border-white/10 bg-white/5 text-white/60 hover:text-white hover:bg-white/10 transition"
-          >
-            ✕
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={handleRandom}
+              disabled={randomLoading}
+              className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/60
+             hover:text-white hover:bg-white/10 transition
+             disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {randomLoading ? "抽取中…" : "随机看一条"}
+            </button>
+            <button
+              onClick={onClose}
+              aria-label="关闭"
+              className="grid place-items-center h-10 w-10 rounded-full border border-white/10 bg-white/5 text-white/60 hover:text-white hover:bg-white/10 transition"
+            >
+              ✕
+            </button>
+          </div>
         </div>
 
-        <div className="mb-6">
+        <div className="mb-6 flex flex-col sm:flex-row gap-2">
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="搜索昵称或内容…"
-            className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-white placeholder-white/35 focus:outline-none focus:ring-2 focus:ring-amber-400/40"
+            className="flex-1 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-white placeholder-white/35 focus:outline-none focus:ring-2 focus:ring-amber-400/40"
           />
         </div>
 
@@ -127,14 +152,14 @@ export default function ReadingModal({
               : "没有找到匹配的回忆"}
           </p>
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((m) => {
               const isLiked = liked.includes(m.id);
               return (
                 <div
                   key={m.id}
                   onClick={() => onSelect(m)}
-                  className="group cursor-pointer rounded-2xl border border-white/10 bg-white/[0.04] p-5 text-left hover:bg-white/[0.08] hover:border-amber-300/30 transition-all"
+                  className="group cursor-pointer rounded-2xl border border-white/10 bg-white/4 p-5 text-left hover:bg-white/8 hover:border-amber-300/30 transition-all"
                 >
                   <div className="mb-2 flex items-center gap-2">
                     <span className="h-1.5 w-1.5 rounded-full bg-amber-300 shadow-[0_0_8px_2px_rgba(251,191,36,0.6)]" />
@@ -142,7 +167,7 @@ export default function ReadingModal({
                       {m.nickname}
                     </span>
                   </div>
-                  <p className="text-sm leading-relaxed text-white/75 line-clamp-3">
+                  <p className="text-sm leading-relaxed text-white/75 line-clamp-1">
                     {m.content}
                   </p>
                   {m.image_url && (
@@ -153,8 +178,14 @@ export default function ReadingModal({
                     />
                   )}
                   <div className="mt-3 flex items-center justify-between">
-                    <p className="text-[10px] tracking-wider text-white/25">
-                      {new Date(m.created_at).toLocaleDateString("zh-CN")}
+                    <p className="text-xs tracking-wider text-white/25">
+                      {new Date(m.created_at).toLocaleString("zh-CN", {
+                        year: "numeric",
+                        month: "2-digit",
+                        day: "2-digit",
+                        hour: "2-digit",
+                        minute: "2-digit",
+                      })}
                     </p>
                     <button
                       onClick={(e) => toggleLike(e, m)}
