@@ -163,3 +163,13 @@ export async function addComment(memoryId, nickname, content) {
 
   return data;
 }
+
+export async function submitFeedback({ nickname, content }) {
+  const { data, error } = await supabase
+    .from("feedbacks")
+    .insert({ nickname: nickname || null, content })
+    .select()
+    .single();
+  if (error) throw error;
+  return data;
+}
