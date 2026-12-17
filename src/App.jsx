@@ -8,12 +8,15 @@ import StarBackground from "./StarBackground";
 import SubmitModal from "./components/SubmitModal";
 import ReadingModal from "./components/ReadingModal";
 import DetailsModal from "./components/DetailsModal";
+import Toast from "./components/Toast";
 
 export default function App() {
   const { memories, setMemories } = useMemories();
   const [selected, setSelected] = useState(null);
   const [form, setForm] = useState(false);
   const [reading, setReading] = useState(false);
+
+  const [toast, setToast] = useState(null);
 
   // hooks
   const { days, hours, minutes, seconds } = useCountdown();
@@ -95,6 +98,7 @@ export default function App() {
       {form && (
         <SubmitModal
           onClose={() => setForm(false)}
+          onToast={setToast}
           onSubmitted={(m) => {
             setMemories((prev) =>
               prev.some((x) => x.id === m.id) ? prev : [...prev, m],
@@ -119,6 +123,14 @@ export default function App() {
 
       {selected && (
         <DetailsModal memory={selected} onClose={() => setSelected(null)} />
+      )}
+
+      {toast && (
+        <Toast
+          message={toast.message}
+          type={toast.type}
+          onClose={() => setToast(null)}
+        />
       )}
     </div>
   );
