@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 const TARGET = new Date("2027-01-01T00:00:00+08:00").getTime();
+// const TARGET = Date.now() + 8000; (development purpose)
 
 export function useCountdown() {
   const [now, setNow] = useState(() => Date.now());
