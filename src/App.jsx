@@ -11,7 +11,7 @@ import StarBackground from "./StarBackground";
 // components modal
 import MemoryCreateModal from "./components/MemoryCreateModal";
 import MemoryListModal from "./components/MemoryListModal";
-import DetailsModal from "./components/DetailsModal";
+import MemoryDetailModal from "./components/MemoryDetailModal";
 import FeedbackModal from "./components/FeedbackModal";
 import InfoModal from "./components/InfoModal";
 
@@ -201,7 +201,7 @@ export default function App() {
       {info && <InfoModal onClose={() => setInfo(false)} />}
 
       {selected && (
-        <DetailsModal memory={selected} onClose={() => setSelected(null)} />
+        <MemoryDetailModal memory={selected} onClose={() => setSelected(null)} />
       )}
 
       {toast && (

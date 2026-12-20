@@ -3,7 +3,7 @@ import { fetchComments, addComment } from "../api/api";
 
 const COMMENT_PAGE_SIZE = 10;
 
-export default function DetailsModal({ memory, onClose }) {
+export default function MemoryDetailModal({ memory, onClose }) {
   const [comments, setComments] = useState([]);
   const [, setCommentTotal] = useState(0);
   const [loadingComments, setLoadingComments] = useState(true);
