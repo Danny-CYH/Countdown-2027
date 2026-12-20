@@ -3,7 +3,7 @@ import {
   fetchMemories,
   fetchRandomMemory,
   updateMemoryLikes,
-} from "../api/api";
+} from "../../api/api";
 
 const PAGE_SIZE = 10;
 

@@ -9,11 +9,11 @@ import { useInfoModal } from "./hooks/useInfoModal";
 import StarBackground from "./StarBackground";
 
 // components modal
-import MemoryCreateModal from "./components/MemoryCreateModal";
-import MemoryListModal from "./components/MemoryListModal";
-import MemoryDetailModal from "./components/MemoryDetailModal";
-import FeedbackModal from "./components/FeedbackModal";
-import InfoModal from "./components/InfoModal";
+import MemoryCreateModal from "./components/Modals/MemoryCreateModal";
+import MemoryListModal from "./components/Modals/MemoryListModal";
+import MemoryDetailModal from "./components/Modals/MemoryDetailModal";
+import FeedbackModal from "./components/Modals/FeedbackModal";
+import InfoModal from "./components/Modals/InfoModal";
 
 // General component
 import Toast from "./components/Toast";

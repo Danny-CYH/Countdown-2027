@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { submitFeedback } from "../api/api";
+import { submitFeedback } from "../../api/api";
 
 export default function FeedbackModal({ onClose, onToast }) {
   const [nickname, setNickname] = useState("");

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { fetchComments, addComment } from "../api/api";
+import { fetchComments, addComment } from "../../api/api";
 
 const COMMENT_PAGE_SIZE = 10;
 

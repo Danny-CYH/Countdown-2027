@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createMemory, uploadMemoryImage } from "../api/api";
+import { createMemory, uploadMemoryImage } from "../../api/api";
 
 export default function MemoryCreateModal({ onClose, onToast, onSubmitted }) {
   const [nickname, setNickname] = useState("");
