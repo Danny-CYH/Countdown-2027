@@ -1,18 +1,23 @@
 import { useState } from "react";
+
+// Hooks
 import { useCountdown } from "./hooks/useCountdown";
 import { useBgMusic } from "./hooks/useBgMusic";
 import { useMemories } from "./hooks/useMemories";
+import { useInfoModal } from "./hooks/useInfoModal";
+
 import StarBackground from "./StarBackground";
 
-// components
+// components modal
 import MemoryCreateModal from "./components/MemoryCreateModal";
-import ReadingModal from "./components/ReadingModal";
+import MemoryListModal from "./components/MemoryListModal";
 import DetailsModal from "./components/DetailsModal";
 import FeedbackModal from "./components/FeedbackModal";
 import InfoModal from "./components/InfoModal";
+
+// General component
 import Toast from "./components/Toast";
 import EndedScene from "./components/EndedScene";
-import { useInfoModal } from "./hooks/useInfoModal";
 
 export default function App() {
   const { memories, setMemories } = useMemories();
@@ -175,7 +180,7 @@ export default function App() {
       )}
 
       {reading && (
-        <ReadingModal
+        <MemoryListModal
           memories={memories}
           onClose={() => setReading(false)}
           onSelect={setSelected}

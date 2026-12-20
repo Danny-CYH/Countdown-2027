@@ -7,7 +7,7 @@ import {
 
 const PAGE_SIZE = 10;
 
-export default function ReadingModal({ onClose, onSelect, onLikesChange }) {
+export default function MemoryListModal({ onClose, onSelect, onLikesChange }) {
   const [items, setItems] = useState([]);
   const [total, setTotal] = useState(0);
   const [search, setSearch] = useState("");
