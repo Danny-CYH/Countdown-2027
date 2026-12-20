@@ -29,18 +29,9 @@ export default function App() {
   const [toast, setToast] = useState(null);
 
   // hooks
-  const { days, hours, minutes, seconds } = useCountdown();
+  const { ended, countdownItems, formatTwoDigits } = useCountdown();
   const { audioRef, playing, toggle, src } = useBgMusic();
   const { info, setInfo } = useInfoModal();
-
-  const pad = (n) => String(n).padStart(2, "0");
-  const ended = days === 0 && hours === 0 && minutes === 0 && seconds === 0;
-  const units = [
-    { value: days, label: "天", pad: false },
-    { value: hours, label: "时", pad: true },
-    { value: minutes, label: "分", pad: true },
-    { value: seconds, label: "秒", pad: true },
-  ];
 
   return (
     <div className="relative md:h-screen overflow-hidden font-sans antialiased">
@@ -131,16 +122,16 @@ export default function App() {
               距离 2027 年还有
             </p>
             <div className="grid grid-cols-4 gap-2 sm:gap-3 mt-10 pb-7">
-              {units.map(({ value, label, pad: p }) => (
+              {countdownItems.map(({ value, unit, twoDigits }) => (
                 <div
-                  key={label}
+                  key={unit}
                   className="flex flex-col items-center rounded-2xl border border-white/10 bg-white/4 backdrop-blur-md px-2 py-3 sm:py-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
                 >
                   <span className="font-mono tabular-nums text-2xl sm:text-3xl font-semibold text-white/90 leading-none">
-                    {p ? pad(value) : value}
+                    {twoDigits ? formatTwoDigits(value) : value}
                   </span>
                   <span className="mt-2 text-[10px] sm:text-xs text-white/35 tracking-wider">
-                    {label}
+                    {unit}
                   </span>
                 </div>
               ))}
@@ -201,7 +192,10 @@ export default function App() {
       {info && <InfoModal onClose={() => setInfo(false)} />}
 
       {selected && (
-        <MemoryDetailModal memory={selected} onClose={() => setSelected(null)} />
+        <MemoryDetailModal
+          memory={selected}
+          onClose={() => setSelected(null)}
+        />
       )}
 
       {toast && (
