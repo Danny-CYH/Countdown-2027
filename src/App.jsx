@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useCountdown } from "./hooks/useCountdown";
 import { useBgMusic } from "./hooks/useBgMusic";
 import { useMemories } from "./hooks/useMemories";
@@ -11,6 +11,7 @@ import DetailsModal from "./components/DetailsModal";
 import FeedbackModal from "./components/FeedbackModal";
 import InfoModal from "./components/InfoModal";
 import Toast from "./components/Toast";
+import { useInfoModal } from "./hooks/useInfoModal";
 
 export default function App() {
   const { memories, setMemories } = useMemories();
@@ -20,10 +21,11 @@ export default function App() {
   const [feedback, setFeedback] = useState(false);
 
   const [toast, setToast] = useState(null);
-  const [info, setInfo] = useState(false);
 
+  // hooks
   const { days, hours, minutes, seconds } = useCountdown();
   const { audioRef, playing, toggle, src } = useBgMusic();
+  const { info, setInfo } = useInfoModal();
 
   const pad = (n) => String(n).padStart(2, "0");
   const ended = days === 0 && hours === 0 && minutes === 0 && seconds === 0;
@@ -33,14 +35,6 @@ export default function App() {
     { value: minutes, label: "分", pad: true },
     { value: seconds, label: "秒", pad: true },
   ];
-
-  useEffect(() => {
-    const seen = localStorage.getItem("info_seen");
-    if (!seen) {
-      setInfo(true);
-      localStorage.setItem("info_seen", "1");
-    }
-  }, []);
 
   return (
     <div className="relative md:h-screen overflow-hidden font-sans antialiased">
