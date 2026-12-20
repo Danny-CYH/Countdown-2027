@@ -137,8 +137,12 @@ export default function ReadingModal({ onClose, onSelect, onLikesChange }) {
           </div>
         </div>
 
-        <div className="mb-8 flex flex-col gap-2">
-          <div className="flex flex-col sm:flex-row gap-2">
+        <div
+          className="sticky top-0 z-10 -mx-5 px-5 py-3 mb-4
+                bg-[#090a0f]/85 backdrop-blur-md
+                border-b border-white/5"
+        >
+          <div className="flex flex-col gap-2">
             <input
               type="text"
               value={search}
@@ -146,10 +150,10 @@ export default function ReadingModal({ onClose, onSelect, onLikesChange }) {
               placeholder="搜索昵称或内容…"
               className="flex-1 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-white placeholder-white/35 focus:outline-none focus:ring-2 focus:ring-amber-400/40"
             />
+            <span className="sm:hidden text-sm text-white/40 text-start pl-1 pt-1">
+              共 {total} 条回忆
+            </span>
           </div>
-          <span className="sm:hidden text-sm text-white/40 text-start pl-1 pt-3">
-            共 {total} 条回忆
-          </span>
         </div>
 
         {items.length === 0 && !loading ? (
