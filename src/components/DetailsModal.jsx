@@ -5,8 +5,7 @@ const COMMENT_PAGE_SIZE = 10;
 
 export default function DetailsModal({ memory, onClose }) {
   const [comments, setComments] = useState([]);
-  const [commentTotal, setCommentTotal] = useState(0);
-  const [, setCommentPage] = useState(0);
+  const [, setCommentTotal] = useState(0);
   const [loadingComments, setLoadingComments] = useState(true);
   const [hasMore, setHasMore] = useState(true);
   const [nickname, setNickname] = useState("");
@@ -27,7 +26,6 @@ export default function DetailsModal({ memory, onClose }) {
         setCommentTotal(count);
         setHasMore((pageToLoad + 1) * COMMENT_PAGE_SIZE < count);
         pageRef.current = pageToLoad;
-        setCommentPage(pageToLoad);
       } catch (err) {
         console.error(err);
       } finally {
@@ -39,7 +37,6 @@ export default function DetailsModal({ memory, onClose }) {
 
   useEffect(() => {
     setComments([]);
-    setCommentPage(0);
     setHasMore(true);
     pageRef.current = 0;
     loadComments(0);
@@ -68,7 +65,6 @@ export default function DetailsModal({ memory, onClose }) {
       setContent("");
       setComments([]);
       pageRef.current = 0;
-      setCommentPage(0);
       setHasMore(true);
       await loadComments(0);
     } catch (err) {
@@ -86,13 +82,13 @@ export default function DetailsModal({ memory, onClose }) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-3xl h-[85vh] flex flex-col
+        className="w-full max-w-md md:max-w-3xl max-h-[85vh] md:h-[80vh] flex flex-col
                    rounded-3xl border border-white/10 bg-gray-900/95
                    backdrop-blur-xl text-white
                    shadow-[0_20px_60px_rgba(0,0,0,0.7)] overflow-hidden"
       >
         {/* 顶部栏 */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-white/10">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 shrink-0">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <span
@@ -123,58 +119,28 @@ export default function DetailsModal({ memory, onClose }) {
           </button>
         </div>
 
-        {/* 左右分栏 */}
+        {/* 主体：移动端上下，桌面端左右 */}
         <div className="flex-1 flex flex-col md:flex-row overflow-hidden">
-          {/* 左侧：正文 + 图片 + 装饰填充 */}
+          {/* 正文 + 图片 */}
           <div
-            className="flex-1 min-w-0 overflow-y-auto px-6 py-5
+            className="flex-1 min-w-0 overflow-y-auto no-scrollbar px-6 py-5
                        border-b md:border-b-0 md:border-r border-white/10
                        bg-[radial-gradient(ellipse_at_top_left,rgba(120,160,255,0.06),transparent_60%)]"
           >
             {memory.image_url && (
               <img
                 src={memory.image_url}
-                className="w-full h-48 rounded-2xl border border-white/10 object-cover"
+                className="w-full h-48 rounded-2xl border border-white/10 object-cover mb-5"
               />
             )}
-
-            <p className="text-base leading-relaxed text-white/85 whitespace-pre-wrap pt-5">
+            <p className="text-base leading-relaxed text-white/85 whitespace-pre-wrap">
               {memory.content}
             </p>
-
-            {/* 内容少时的装饰填充 */}
-            <div
-              className="mt-8 rounded-2xl border border-white/5
-                            bg-[radial-gradient(circle_at_50%_0%,rgba(251,191,36,0.06),transparent_70%)]
-                            p-6 text-center"
-            >
-              <div
-                className="mx-auto mb-3 grid place-items-center h-10 w-10 rounded-full
-                              bg-white/4 border border-white/10"
-              >
-                <span className="text-amber-300/80">✦</span>
-              </div>
-              <p className="text-xs text-white/35 leading-relaxed">
-                一条回忆，一颗星。
-                <br />
-                它可能很短，但值得被记住。
-              </p>
-            </div>
-
-            <div className="mt-6 flex items-center justify-center gap-2 text-white/15">
-              <span className="h-px w-8 bg-white/10" />
-              <span className="text-[10px] tracking-[0.3em]">MEMORY SKY</span>
-              <span className="h-px w-8 bg-white/10" />
-            </div>
           </div>
 
-          {/* 右侧：留言区，滚动加载 */}
-          <div className="w-full md:w-100 shrink-0 flex flex-col overflow-hidden">
-            <div className="flex-1 overflow-y-auto px-5 py-4">
-              <h4 className="mb-3 text-xs font-medium text-white/50">
-                留言 · {commentTotal}
-              </h4>
-
+          {/* 留言区：移动端占满，桌面端固定 400px */}
+          <div className="flex-1 md:flex-none md:w-100 shrink-0 flex flex-col overflow-hidden min-h-0">
+            <div className="flex-1 overflow-y-auto no-scrollbar px-6 py-4 min-h-0">
               {comments.length === 0 && loadingComments ? (
                 <p className="text-xs text-white/35">加载中…</p>
               ) : comments.length === 0 ? (
@@ -182,29 +148,27 @@ export default function DetailsModal({ memory, onClose }) {
               ) : (
                 <ul className="space-y-4">
                   {comments.map((c) => (
-                    <li key={c.id} className="flex items-start gap-2.5">
+                    <li key={c.id} className="relative pl-4">
                       <span
-                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full
+                        className="absolute left-0 top-1.5 h-1.5 w-1.5 rounded-full
                                        bg-amber-200/60 shadow-[0_0_6px_2px_rgba(251,191,36,0.4)]"
                       />
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-baseline gap-2">
-                          <span className="text-xs font-semibold text-amber-200/80">
-                            {c.nickname}
-                          </span>
-                          <span className="text-[10px] text-white/25">
-                            {new Date(c.created_at).toLocaleString("zh-CN", {
-                              month: "2-digit",
-                              day: "2-digit",
-                              hour: "2-digit",
-                              minute: "2-digit",
-                            })}
-                          </span>
-                          <p className="mt-0.5 ml-5 text-xs leading-relaxed text-white/65 whitespace-pre-wrap">
-                            {c.content}
-                          </p>
-                        </div>
+                      <div className="flex flex-wrap items-baseline gap-x-2">
+                        <span className="text-xs font-semibold text-amber-200/80">
+                          {c.nickname}
+                        </span>
+                        <span className="text-[10px] text-white/25">
+                          {new Date(c.created_at).toLocaleString("zh-CN", {
+                            month: "2-digit",
+                            day: "2-digit",
+                            hour: "2-digit",
+                            minute: "2-digit",
+                          })}
+                        </span>
                       </div>
+                      <p className="mt-0.5 text-xs leading-relaxed text-white/65 whitespace-pre-wrap text-left">
+                        {c.content}
+                      </p>
                     </li>
                   ))}
                 </ul>
@@ -225,7 +189,7 @@ export default function DetailsModal({ memory, onClose }) {
 
             <form
               onSubmit={handleSubmit}
-              className="border-t border-white/10 px-4 py-3 space-y-2"
+              className="border-t border-white/10 px-4 md:px-6 py-3 space-y-2 shrink-0"
             >
               <input
                 value={nickname}
