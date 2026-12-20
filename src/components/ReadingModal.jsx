@@ -108,41 +108,48 @@ export default function ReadingModal({ onClose, onSelect, onLikesChange }) {
   return (
     <div className="fixed inset-0 z-30 overflow-y-auto bg-[#090a0f]/95 backdrop-blur-md">
       <div className="mx-auto max-w-5xl px-5 py-10 sm:py-14">
-        <div className="mb-8 flex items-center justify-between">
-          <div className="flex flex-col">
+        <div className="mb-6 flex items-center justify-between">
+          <div className="flex items-baseline gap-2">
             <h2 className="text-2xl sm:text-3xl font-bold text-white">
               2026 回顾回忆
             </h2>
-            <span className="text-sm text-white/45"> ({total} 条回忆)</span>
+            <span className="hidden sm:inline text-sm text-white/45">
+              ({total} 条回忆)
+            </span>
           </div>
           <div className="flex items-center gap-2">
             <button
               onClick={handleRandom}
               disabled={randomLoading}
               className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/60
-             hover:text-white hover:bg-white/10 transition
-             disabled:opacity-50 disabled:cursor-not-allowed"
+                 hover:text-white hover:bg-white/10 transition
+                 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {randomLoading ? "抽取中…" : "随机看一条"}
             </button>
             <button
               onClick={onClose}
               aria-label="关闭"
-              className="grid place-items-center h-10 w-10 rounded-full border border-white/10 bg-white/5 text-white/60 hover:text-white hover:bg-white/10 transition"
+              className="grid place-items-center h-10 w-10 shrink-0 rounded-full border border-white/10 bg-white/5 text-white/60 hover:text-white hover:bg-white/10 transition"
             >
               ✕
             </button>
           </div>
         </div>
 
-        <div className="mb-6 flex flex-col sm:flex-row gap-2">
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="搜索昵称或内容…"
-            className="flex-1 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-white placeholder-white/35 focus:outline-none focus:ring-2 focus:ring-amber-400/40"
-          />
+        <div className="mb-8 flex flex-col gap-2">
+          <div className="flex flex-col sm:flex-row gap-2">
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="搜索昵称或内容…"
+              className="flex-1 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-white placeholder-white/35 focus:outline-none focus:ring-2 focus:ring-amber-400/40"
+            />
+          </div>
+          <span className="sm:hidden text-sm text-white/40 text-start pl-1 pt-3">
+            共 {total} 条回忆
+          </span>
         </div>
 
         {items.length === 0 && !loading ? (
