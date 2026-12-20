@@ -1,7 +1,7 @@
 export default function InfoModal({ onClose }) {
   const items = [
     {
-      title: "留下一颗星",
+      title: "留下你的回忆",
       desc: "写下这一年里最想留住的瞬间，也可以附上一张照片。",
     },
     {
@@ -42,12 +42,12 @@ export default function InfoModal({ onClose }) {
 
         <div className="mb-5 flex items-center gap-2">
           <h2 className="text-lg text-amber-300 font-semibold tracking-tight">
-            欢迎来到 2026 记忆星空
+            欢迎来到 2026 回忆星空
           </h2>
         </div>
 
-        <p className="pb-4 text-md leading-relaxed text-amber-100">
-          这是属于 2026 年的一片星空，你可以：
+        <p className="pb-4 text-md text-start leading-relaxed text-amber-100">
+          在这里，你可以：
         </p>
 
         <ul className="space-y-4">
