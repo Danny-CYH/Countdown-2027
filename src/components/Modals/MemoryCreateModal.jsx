@@ -1,29 +1,51 @@
 import { useState } from "react";
 import { createMemory, uploadMemoryImage } from "../../api/api";
 
-export default function MemoryCreateModal({ onClose, onToast, onSubmitted }) {
+export default function MemoryCreateModal({
+  onClose,
+  onToast,
+  onSubmitted,
+  onViewMemory,
+  onFeedback,
+}) {
   const [nickname, setNickname] = useState("");
   const [content, setContent] = useState("");
   const [file, setFile] = useState(null);
   const [loading, setLoading] = useState(false);
 
+  // async func for submit memory
   async function handleSubmit(e) {
     e.preventDefault();
+
+    // if no data is being input, alert user
     if (!nickname || !content) return;
     setLoading(true);
 
     try {
+      // check if the user upload the image
       let image_url = null;
       if (file) image_url = await uploadMemoryImage(file);
+
+      // waiting the API rersponse after submitting the data
       const data = await createMemory({ nickname, content, image_url });
       onSubmitted(data);
-      onToast?.({ message: "一颗新的星已被点亮", type: "success" });
+
+      // display toast to alert user
+      onToast?.({
+        message: "提交成功！",
+        actionLabel: "看看我的星星",
+        onAction: () => onViewMemory?.(data),
+      });
+
+      // reset the data to null after submit
       setNickname("");
       setContent("");
       setFile(null);
     } catch (err) {
-      alert(err.message || "提交失败");
-      onToast?.({ message: err.message || "提交失败", type: "error" });
+      onToast?.({
+        message: err.message || "提交失败",
+        onAction: () => onFeedback(),
+      });
     } finally {
       setLoading(false);
     }
