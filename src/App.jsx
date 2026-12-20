@@ -148,7 +148,7 @@ export default function App() {
               2026 回忆星空
             </h1>
             <p className="mt-3 max-w-md text-sm sm:text-base leading-relaxed text-white/45">
-              把这一年里值得记住的瞬间与回忆，化成一颗星
+              把今年最想记住的事幻化成星空里的一颗星
             </p>
 
             <div className="mt-10 w-full max-w-md">
@@ -206,7 +206,7 @@ export default function App() {
             <span className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(200,220,255,0.5),transparent_70%)] blur-[3px] group-hover:scale-125 transition" />
             <span className="relative h-1.5 w-1.5 rounded-full bg-white/90 shadow-[0_0_8px_2px_rgba(200,220,255,0.6)] animate-twinkle" />
           </span>
-          <span className="tracking-wide">留下一颗星</span>
+          <span className="tracking-wide">写下2026年的回忆</span>
         </button>
       )}
 
