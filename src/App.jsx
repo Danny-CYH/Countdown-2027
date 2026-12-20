@@ -5,7 +5,7 @@ import { useMemories } from "./hooks/useMemories";
 import StarBackground from "./StarBackground";
 
 // components
-import SubmitModal from "./components/SubmitModal";
+import MemoryCreateModal from "./components/MemoryCreateModal";
 import ReadingModal from "./components/ReadingModal";
 import DetailsModal from "./components/DetailsModal";
 import FeedbackModal from "./components/FeedbackModal";
@@ -162,7 +162,7 @@ export default function App() {
       )}
 
       {form && (
-        <SubmitModal
+        <MemoryCreateModal
           onClose={() => setForm(false)}
           onToast={setToast}
           onSubmitted={(m) => {
