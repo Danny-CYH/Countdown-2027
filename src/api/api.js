@@ -11,7 +11,7 @@ export async function fetchMemories({
 
   let listMemories = supabase
     .from("memories")
-    .select("*", { count: "exact" })
+    .select("*, memory_comments(count)", { count: "exact" })
     .order("created_at", { ascending: false })
     .range(from, to);
 
@@ -25,12 +25,17 @@ export async function fetchMemories({
     );
   }
 
-  // calling the API fecthing
+  // calling the API fetching
   const { data, error, count } = await listMemories;
 
   if (error) throw error;
 
-  return { data: data || [], count: count || 0 };
+  const items = (data || []).map((m) => ({
+    ...m,
+    comment_count: m.memory_comments?.[0]?.count ?? 0,
+  }));
+
+  return { data: items, count: count || 0 };
 }
 
 // allow user to randomly choose one of the memory to read
