@@ -1,16 +1,43 @@
-# React + Vite
+# 2026 回忆星空 · Memory Sky
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+一个属于 2026 年的回忆收集页面。用户可以写下一段回忆、附一张照片，这些回忆会化成星空里的星星；可以阅读、搜索、随机抽取、点赞和留言；倒计时结束后，画面会切换到 2027 的暖光和孔明灯。
 
-Currently, two official plugins are available:
+## 功能
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **留下一颗星**：填写昵称和回忆内容，可选上传一张照片
+- **回顾回忆**：分页加载、滚动加载更多、搜索昵称或内容、随机看一条
+- **回忆详情**：正文、图片、点赞数、留言列表，留言支持分页和滚动加载
+- **点赞**：点击星标点亮，点赞数实时同步
+- **留言**：在回忆详情里给这条回忆留言
+- **倒计时**：距离 2027 年的天/时/分/秒
+- **背景音乐**：右上角播放/暂停，首次交互后自动尝试播放
+- **反馈**：右下角入口，提交反馈到数据库
+- **使用说明**：首次进入自动弹出，右上角 `i` 图标可重新查看
+- **跨年切换**：倒计时归零后，背景从深空过渡到暖光，出现孔明灯和祝福语，标题、文案、按钮文案同步切换
+- **移动端适配**：响应式布局，移动端和桌面端分别优化
 
-## React Compiler
+## 技术栈
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **前端**：React + Vite + Tailwind CSS
+- **动画**：framer-motion + CSS keyframes
+- **后端**：Supabase（PostgreSQL + Storage + Realtime）
+- **部署**：Vercel
 
-## Expanding the ESLint configuration
+## Database 连接
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+VITE_SUPABASE_URL=你的 Supabase 项目 URL
+VITE_SUPABASE_ANON_KEY=你的 Supabase anon key
+```
+
+## 本地运行
+
+```bash
+npm install
+npm run dev
+```
+
+## 项目浏览
+![Countdown 2027](/src/assets/project_preview.png)
+
+
