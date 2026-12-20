@@ -22,7 +22,7 @@ import EndedScene from "./components/EndedScene";
 export default function App() {
   const { memories, setMemories } = useMemories();
   const [memoryDetail, setMemoryDetail] = useState(null);
-  const [form, setForm] = useState(false);
+  const [memoryCreate, setMemoryCreate] = useState(false);
   const [memoryList, setMemoryList] = useState(false);
   const [feedback, setFeedback] = useState(false);
 
@@ -147,7 +147,7 @@ export default function App() {
       {/* maintain the button text if countdown is not ended */}
       {!ended && (
         <button
-          onClick={() => setForm(true)}
+          onClick={() => setMemoryCreate(true)}
           className="group fixed left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 rounded-full border border-white/15 bg-[radial-gradient(circle_at_30%_30%,#1b2735,#090a0f)] px-7 py-3 text-sm sm:text-base font-medium text-white/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_0_24px_rgba(120,160,255,0.18)] hover:text-white hover:border-white/30 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_0_36px_rgba(160,190,255,0.4)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300"
         >
           <span className="relative grid place-items-center h-3 w-3">
@@ -158,16 +158,18 @@ export default function App() {
         </button>
       )}
 
-      {form && (
+      {memoryCreate && (
         <MemoryCreateModal
-          onClose={() => setForm(false)}
+          onClose={() => setMemoryCreate(false)}
           onToast={setToast}
           onSubmitted={(m) => {
             setMemories((prev) =>
               prev.some((x) => x.id === m.id) ? prev : [...prev, m],
             );
-            setForm(false);
+            setMemoryCreate(false);
           }}
+          onViewMemory={(m) => setMemoryDetail(m)}
+          onFeedback={() => setFeedback(true)}
         />
       )}
 
@@ -203,7 +205,8 @@ export default function App() {
       {toast && (
         <Toast
           message={toast.message}
-          type={toast.type}
+          actionLabel={toast.actionLabel}
+          onAction={toast.onAction}
           onClose={() => setToast(null)}
         />
       )}
