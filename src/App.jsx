@@ -43,7 +43,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative h-screen overflow-hidden font-sans antialiased">
+    <div className="relative md:h-screen overflow-hidden font-sans antialiased">
       <StarBackground
         memories={memories}
         onSelect={setSelected}
