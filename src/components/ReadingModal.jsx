@@ -217,7 +217,7 @@ export default function ReadingModal({ onClose, onSelect, onLikesChange }) {
           <p className="text-center text-white/35 text-sm py-4">加载中…</p>
         )}
         {!hasMore && items.length > 0 && (
-          <p className="text-center text-white/25 text-xs py-4">没有更多了</p>
+          <p className="text-center text-white/25 text-sm py-4">没有更多了</p>
         )}
       </div>
     </div>
