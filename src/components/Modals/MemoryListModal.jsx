@@ -121,11 +121,12 @@ export default function MemoryListModal({ onClose, onSelect, onLikesChange }) {
             <button
               onClick={handleRandom}
               disabled={randomLoading}
-              className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/60
-                 hover:text-white hover:bg-white/10 transition
-                 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs text-white/80
+             hover:text-white hover:bg-white/15 hover:border-white/30 transition
+             disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {randomLoading ? "抽取中…" : "随机看一条"}
+              <span className="text-[11px]">{randomLoading ? "…" : "✦"}</span>
+              <span>{randomLoading ? "抽取中" : "随机看一条"}</span>
             </button>
             <button
               onClick={onClose}
@@ -170,26 +171,71 @@ export default function MemoryListModal({ onClose, onSelect, onLikesChange }) {
                 <div
                   key={m.id}
                   onClick={() => onSelect(m)}
-                  className="group cursor-pointer rounded-2xl border border-white/10 bg-white/4 p-5 text-left hover:bg-white/8 hover:border-amber-300/30 transition-all"
+                  className="group relative cursor-pointer rounded-2xl
+             p-5 pt-6 text-left overflow-hidden
+             transition-all duration-300
+             hover:-translate-y-0.5
+             bg-[linear-gradient(160deg,rgba(22,28,42,0.95),rgba(12,16,26,0.98))]"
                 >
-                  <div className="mb-2 flex items-center gap-2">
+                  {/* 流星渐变边框 */}
+                  <span
+                    className="pointer-events-none absolute inset-0 rounded-2xl
+               p-px
+               bg-[linear-gradient(135deg,rgba(180,200,255,0.3),rgba(120,150,255,0.12)_35%,rgba(255,200,130,0.12)_65%,rgba(180,200,255,0.05))]
+               opacity-70 group-hover:opacity-100 transition-opacity duration-300"
+                    style={{
+                      WebkitMask:
+                        "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)",
+                      WebkitMaskComposite: "xor",
+                      maskComposite: "exclude",
+                    }}
+                  />
+                  {/* 右上角暖光 */}
+                  <span
+                    className="pointer-events-none absolute -top-16 -right-16 h-40 w-40 rounded-full
+               bg-[radial-gradient(circle,rgba(255,220,150,0.12),transparent_70%)]
+               blur-2xl opacity-70 group-hover:opacity-100 transition-opacity duration-300"
+                  />
+                  {/* 左下角冷光 */}
+                  <span
+                    className="pointer-events-none absolute -bottom-16 -left-16 h-40 w-40 rounded-full
+               bg-[radial-gradient(circle,rgba(120,150,255,0.1),transparent_70%)]
+               blur-2xl opacity-70 group-hover:opacity-100 transition-opacity duration-300"
+                  />
+                  {/* 流星尾迹 */}
+                  <span
+                    className="pointer-events-none absolute -top-1 right-4
+               h-px w-24 rotate-[-25deg] origin-right
+               bg-linear-to-l from-transparent via-white/25 to-white/55
+               opacity-60 group-hover:opacity-90 transition-opacity duration-300"
+                  />
+                  {/* 星点头部 */}
+                  <span
+                    className="pointer-events-none absolute top-2 right-4
+               h-1.5 w-1.5 rounded-full bg-white/75
+               shadow-[0_0_8px_2px_rgba(255,255,255,0.45)]
+               group-hover:shadow-[0_0_12px_4px_rgba(255,220,150,0.55)]
+               transition-shadow duration-300"
+                  />
+
+                  <div className="relative mb-2 flex items-center gap-2">
                     <span className="h-1.5 w-1.5 rounded-full bg-amber-300 shadow-[0_0_8px_2px_rgba(251,191,36,0.6)]" />
                     <span className="text-sm font-medium text-amber-200/80">
                       {m.nickname}
                     </span>
                   </div>
-                  <p className="text-sm leading-relaxed text-white/75 line-clamp-1">
+                  <p className="relative text-sm leading-relaxed text-white/75 line-clamp-1">
                     {m.content}
                   </p>
                   {m.image_url && (
                     <img
                       src={m.image_url}
                       loading="lazy"
-                      className="mt-3 h-32 w-full rounded-xl object-cover border border-white/10"
+                      className="relative mt-3 h-32 w-full rounded-xl object-cover border border-white/10"
                     />
                   )}
-                  <div className="mt-3 flex items-center justify-between">
-                    <p className="text-xs tracking-wider text-white/25">
+                  <div className="relative mt-3 flex items-center justify-between">
+                    <p className="text-xs tracking-wider text-white/50">
                       {new Date(m.created_at).toLocaleString("zh-CN", {
                         year: "numeric",
                         month: "2-digit",
@@ -198,17 +244,23 @@ export default function MemoryListModal({ onClose, onSelect, onLikesChange }) {
                         minute: "2-digit",
                       })}
                     </p>
-                    <button
-                      onClick={(e) => toggleLike(e, m)}
-                      className={`flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] transition ${
-                        isLiked
-                          ? "bg-amber-300/20 text-amber-200"
-                          : "bg-white/5 text-white/40 hover:text-white/70"
-                      }`}
-                    >
-                      <span>{isLiked ? "✦" : "✧"}</span>
-                      <span>{m.likes || 0}</span>
-                    </button>
+                    <div className="flex items-center gap-2">
+                      <span className="flex items-center gap-1 rounded-full bg-white/5 px-2 py-0.5 text-[10px] text-white/45">
+                        <span>💬</span>
+                        <span>{m.comment_count || 0}</span>
+                      </span>
+                      <button
+                        onClick={(e) => toggleLike(e, m)}
+                        className={`flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] transition ${
+                          isLiked
+                            ? "bg-amber-300/25 text-amber-100 shadow-[0_0_8px_rgba(251,191,36,0.45)]"
+                            : "bg-amber-300/10 text-amber-200/75 hover:bg-amber-300/20 hover:text-amber-100"
+                        }`}
+                      >
+                        <span>{isLiked ? "✦" : "✧"}</span>
+                        <span>{m.likes || 0}</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
               );
