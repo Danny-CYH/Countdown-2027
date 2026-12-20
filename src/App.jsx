@@ -69,9 +69,16 @@ export default function App() {
       {/* button viewing the memory list */}
       <button
         onClick={() => setMemoryList(true)}
-        className="fixed top-5 left-5 z-20 rounded-full border border-white/10 bg-white/5 backdrop-blur-md px-4 py-2 text-sm text-white/70 hover:text-white hover:bg-white/10 transition"
+        className="group fixed top-5 left-5 z-20 flex items-center gap-2 rounded-full
+             border border-white/15 bg-white/5 backdrop-blur-md
+             px-4 py-2 text-sm text-white/75
+             hover:text-white hover:bg-white/10 hover:border-white/25 transition"
       >
-        {ended ? "回看 2026 的回忆" : "看看大家的回忆"}
+        <span className="relative grid place-items-center h-3 w-3">
+          <span className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(200,220,255,0.5),transparent_70%)] blur-[3px] group-hover:scale-125 transition" />
+          <span className="relative h-1.5 w-1.5 rounded-full bg-white/90 shadow-[0_0_8px_2px_rgba(200,220,255,0.6)] animate-twinkle" />
+        </span>
+        <span>{ended ? "回看 2026 的回忆" : "看看大家的回忆"}</span>
       </button>
 
       {/* button for feedback modal */}
