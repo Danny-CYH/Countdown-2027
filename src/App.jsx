@@ -21,9 +21,9 @@ import EndedScene from "./components/EndedScene";
 
 export default function App() {
   const { memories, setMemories } = useMemories();
-  const [selected, setSelected] = useState(null);
+  const [memoryDetail, setMemoryDetail] = useState(null);
   const [form, setForm] = useState(false);
-  const [reading, setReading] = useState(false);
+  const [memoryList, setMemoryList] = useState(false);
   const [feedback, setFeedback] = useState(false);
 
   const [toast, setToast] = useState(null);
@@ -38,7 +38,7 @@ export default function App() {
       {/* background star */}
       <StarBackground
         memories={memories}
-        onSelect={setSelected}
+        onSelect={setMemoryDetail}
         ended={ended}
       />
 
@@ -68,12 +68,13 @@ export default function App() {
 
       {/* button viewing the memory list */}
       <button
-        onClick={() => setReading(true)}
+        onClick={() => setMemoryList(true)}
         className="fixed top-5 left-5 z-20 rounded-full border border-white/10 bg-white/5 backdrop-blur-md px-4 py-2 text-sm text-white/70 hover:text-white hover:bg-white/10 transition"
       >
         {ended ? "回看 2026 的回忆" : "看看大家的回忆"}
       </button>
 
+      {/* button for feedback modal */}
       <button
         onClick={() => setFeedback(true)}
         className={`group fixed bottom-5 right-5 z-20 flex items-center gap-2 rounded-full
@@ -107,7 +108,7 @@ export default function App() {
         <span className="tracking-wide">反馈</span>
       </button>
 
-      {/* 未结束：标题 + 倒计时 */}
+      {/* if countdown is not ended */}
       {!ended && (
         <div className="relative z-10 flex flex-col items-center pt-20 sm:pt-24 px-5 text-center pointer-events-none">
           <h1 className="mt-4 text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight bg-linear-to-b from-white via-white/90 to-white/50 bg-clip-text text-transparent">
@@ -140,10 +141,10 @@ export default function App() {
         </div>
       )}
 
-      {/* 已结束：2027 场景 */}
-      {ended && <EndedScene onReading={() => setReading(true)} />}
+      {/* after the countdown ended */}
+      {ended && <EndedScene onReading={() => setMemoryList(true)} />}
 
-      {/* 底部主按钮：未结束时显示 */}
+      {/* maintain the button text if countdown is not ended */}
       {!ended && (
         <button
           onClick={() => setForm(true)}
@@ -170,11 +171,11 @@ export default function App() {
         />
       )}
 
-      {reading && (
+      {/* Display the memory list modal */}
+      {memoryList && (
         <MemoryListModal
-          memories={memories}
-          onClose={() => setReading(false)}
-          onSelect={setSelected}
+          onClose={() => setMemoryList(false)}
+          onSelect={setMemoryDetail}
           onLikesChange={(id, likes) =>
             setMemories((prev) =>
               prev.map((m) => (m.id === id ? { ...m, likes } : m)),
@@ -191,10 +192,11 @@ export default function App() {
       {/* Display info modal */}
       {info && <InfoModal onClose={() => setInfo(false)} />}
 
-      {selected && (
+      {/* Display the selected memory details */}
+      {memoryDetail && (
         <MemoryDetailModal
-          memory={selected}
-          onClose={() => setSelected(null)}
+          memory={memoryDetail}
+          onClose={() => setMemoryDetail(null)}
         />
       )}
 
